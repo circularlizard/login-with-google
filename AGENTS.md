@@ -80,3 +80,10 @@ Run `composer qa` and `composer build-plugin-zip` after any version bump. The bu
 - Tests use WP_Mock (patchwork), not real WordPress — mock all WP functions
 - CSS filename is versioned for cache busting; changing version requires updating `webpack.mix.js` AND `Assets.php` in tandem
 - The `bin/` directory, `.distignore`, and `.windsurf/` are excluded from release zips
+
+## Standalone Repository Mandate & Safe Development
+
+- **Hard Boundary Constraint:** `login-with-google` is maintained in this standalone repository and must NEVER be merged into or moved into the `expedition-management-system` monorepo.
+- **Local Dev Stack Integration:** In local development, the EMS workstation bootstrap script (`../expedition-management-system/bin/setup-workstation.sh`) syncs this directory to `wordpress-env/wp-content/plugins/oauth-login/`. Never edit files directly in `wordpress-env/wp-content/plugins/oauth-login/`; make all edits in this repository and re-sync.
+- **Safe Testing Mandate:** Always run `composer qa` before pushing or finalizing changes. Tests run in complete isolation with WP_Mock and do not require a live database. Never run destructive SQL or database wipe commands.
+- **Standalone Packaging:** Use `bash bin/build-plugin-zip.sh` to produce deployable standalone plugin zips (`release/oauth-login-X.Y.Z.zip`).
