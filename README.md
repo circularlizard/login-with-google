@@ -37,6 +37,67 @@ OAuth Login provides a seamless experience for users to login to WordPress sites
 - **WP-CLI Support** - Configure via constants in wp-config.php
 - **Security Hardening** - HMAC-signed state, encrypted secrets, SSRF protection, and more
 
+## Relationship to the EMS Ecosystem
+
+`login-with-google` (`oauth-login`) is maintained in this standalone repository and is intentionally isolated from the `expedition-management-system` monorepo.
+
+- **Hard Boundary Constraint:** This repository must not be merged into the EMS monorepo or modified during EMS monorepo migrations.
+- **Local Development Integration:** When working in the local EMS environment, `expedition-management-system/bin/setup-workstation.sh` automatically detects `../login-with-google` and syncs it to `wordpress-env/wp-content/plugins/oauth-login/`, activating it inside the local WordPress Docker container.
+
+---
+
+## Development, Testing, Building & Deployment Procedures
+
+### 1. Installation & Dependencies
+
+```bash
+# Install PHP dependencies (dev dependencies include PHPUnit and PHPCS)
+composer install
+
+# Install Node dependencies (Node 18+ recommended)
+npm install
+```
+
+### 2. Testing Procedures
+
+```bash
+# Run unit tests (PHPUnit 9 with Brain Monkey / WP_Mock stubs)
+composer run tests:unit
+
+# Run PHP CodeSniffer (WordPress VIP & Core coding standards)
+composer run cs
+
+# Run full QA suite (CodeSniffer + Unit tests)
+composer run qa
+
+# Run JS block linter
+npm run lint:js
+```
+
+### 3. Build Procedures
+
+Asset building compiles Sass, Laravel Mix stylesheets, and Gutenberg blocks:
+
+```bash
+# Build production assets (Mix + WP-Scripts blocks manifest)
+npm run production
+
+# Build development assets with source maps
+npm run development
+
+# Watch mode for active development
+npm run watch
+```
+
+### 4. Deployment & Standalone Release Packaging
+
+The plugin uses semantic versioning (MAJOR.MINOR.PATCH) with automated version synchronization:
+- **Primary Source:** Version is defined in `oauth-login.php` header (`Version: X.Y.Z`).
+- **Dependent Files:** `readme.txt`, `webpack.mix.js`, and `src/Modules/Assets.php` are auto-synced.
+- **Release Packaging:** Run `composer run build-plugin-zip` to validate version numbers, install production-only autoloader (`--no-dev`), and generate `oauth-login-X.Y.Z.zip` ready for deployment to any WordPress installation.
+
+---
+
 ## Installation
 
 1. Clone this repository.
