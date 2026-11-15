@@ -1,19 +1,9 @@
 #!/bin/sh
-<<<<<<< HEAD
-# Prevent committing with legacy email addresses
-=======
 # Require a GitHub noreply email address for commits
->>>>>>> 8ac62ad (chore: add pre-commit hook to enforce GitHub noreply email address for commits)
 CONFIG_EMAIL=$(git config user.email)
 AUTHOR_EMAIL="${GIT_AUTHOR_EMAIL:-$CONFIG_EMAIL}"
 
 case "$AUTHOR_EMAIL" in
-<<<<<<< HEAD
-    davidst@hcl.com|david.strachan@mac.com)
-        echo "❌ ERROR: Commit rejected." >&2
-        echo "   Legacy email address detected: '$AUTHOR_EMAIL'" >&2
-        echo "   Please use: 'circularlizard@users.noreply.github.com'" >&2
-=======
     *@users.noreply.github.com)
         exit 0
         ;;
@@ -21,7 +11,6 @@ case "$AUTHOR_EMAIL" in
         echo "❌ ERROR: Commit rejected." >&2
         echo "   Non-noreply email address detected: '$AUTHOR_EMAIL'" >&2
         echo "   Please use a '*@users.noreply.github.com' address." >&2
->>>>>>> 8ac62ad (chore: add pre-commit hook to enforce GitHub noreply email address for commits)
         echo "   Run: git config user.email circularlizard@users.noreply.github.com" >&2
         exit 1
         ;;
