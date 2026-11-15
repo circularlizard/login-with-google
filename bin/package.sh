@@ -28,17 +28,17 @@ fi
 
 # Store the root directory path
 ROOT_DIR=$(pwd)
-RELEASE_DIR="${ROOT_DIR}/release"
-TEMP_DIR="${RELEASE_DIR}/${PLUGIN_SLUG}-${VERSION}-temp"
-FINAL_DIR="${RELEASE_DIR}/${PLUGIN_SLUG}-${VERSION}"
-ZIP_FILE="${RELEASE_DIR}/${PLUGIN_SLUG}-${VERSION}.zip"
+DIST_DIR="${ROOT_DIR}/dist"
+TEMP_DIR="${DIST_DIR}/${PLUGIN_SLUG}-${VERSION}-temp"
+FINAL_DIR="${DIST_DIR}/${PLUGIN_SLUG}-${VERSION}"
+ZIP_FILE="${DIST_DIR}/${PLUGIN_SLUG}-${VERSION}.zip"
 
-# Ensure the release directory exists
-mkdir -p "$RELEASE_DIR"
+# Ensure the dist directory exists
+mkdir -p "$DIST_DIR"
 
 # Copy files to the temp directory, excluding unwanted files
-echo "Copying project files to temporary release directory..."
-rsync -av --exclude='temp' --exclude='node_modules' --exclude='vendor' --exclude='.git' --exclude='.idea' ./ "$TEMP_DIR/"
+echo "Copying project files to temporary dist directory..."
+rsync -av --exclude='temp' --exclude='dist' --exclude='release' --exclude='node_modules' --exclude='vendor' --exclude='.git' --exclude='.idea' ./ "$TEMP_DIR/"
 
 # Change to temp directory
 cd "$TEMP_DIR" || exit 1
@@ -59,9 +59,9 @@ else
     exit 1
 fi
 
-# Create the final release directory and copy files using .distignore
-echo "Creating final release directory..."
-cd "$RELEASE_DIR" || exit 1
+# Create the final dist directory and copy files using .distignore
+echo "Creating final dist directory..."
+cd "$DIST_DIR" || exit 1
 mkdir -p "$FINAL_DIR"
 
 rsync -av --exclude-from="$ROOT_DIR/.distignore" "$TEMP_DIR/" "$FINAL_DIR/"
@@ -81,11 +81,11 @@ zip -r "$ZIP_FILE" "$(basename "$FINAL_DIR")"
 
 # Create non-versioned zip for manual WordPress server uploads
 echo "Creating non-versioned release zip..."
-NON_VERSIONED_ZIP="${RELEASE_DIR}/${PLUGIN_SLUG}.zip"
+NON_VERSIONED_ZIP="${DIST_DIR}/${PLUGIN_SLUG}.zip"
 
 # Rename directory temporarily for non-versioned zip
 FINAL_DIR_NAME=$(basename "$FINAL_DIR")
-cd "$RELEASE_DIR" || exit 1
+cd "$DIST_DIR" || exit 1
 mv "$FINAL_DIR_NAME" "$PLUGIN_SLUG"
 zip -r "$NON_VERSIONED_ZIP" "$PLUGIN_SLUG"
 mv "$PLUGIN_SLUG" "$FINAL_DIR_NAME"

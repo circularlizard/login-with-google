@@ -26,6 +26,7 @@ rsync -a \
   --exclude='.git/' \
   --exclude='.github/' \
   --exclude='vendor/' \
+  --exclude='dist/' \
   --exclude='release/' \
   --exclude='node_modules/' \
   --exclude='phpunit.xml*' \

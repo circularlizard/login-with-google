@@ -49,6 +49,6 @@
 			"@tests:unit"
 		],
 		"pot": "./vendor/bin/wp i18n make-pot . --exclude=\"assets/src,assets/node_modules,node_modules,tests,vendor\" ./languages/oauth-login.pot",
-		"build-plugin-zip": "./bin/build-plugin-zip.sh"
+		"build-plugin-zip": "./bin/package.sh"
 	}
 }
