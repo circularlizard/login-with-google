@@ -20,7 +20,7 @@ composer qa               # Run lint + unit tests (the one-command check)
 | `npm run production` | Build JS/Sass assets for release |
 | `npm run watch` | Dev watch mode |
 | `composer pot` | Regenerate .pot translation file |
-| `bash bin/build-plugin-zip.sh` | Build the deployable release zip (validates versions, builds assets, creates zip) |
+| `bash bin/package.sh` | Build the deployable release zip (validates versions, builds assets, creates zip) |
 | `bash bin/validate-version.sh` | Check version consistency across all files |
 | `bash bin/build-assets.sh` | Build JS/Sass assets only |
 
@@ -28,10 +28,10 @@ composer qa               # Run lint + unit tests (the one-command check)
 
 After any code changes:
 1. **Bump the version** — increment the version in all four files (see "Version sync" below). The build will abort if versions don't match.
-2. Run `bash bin/build-plugin-zip.sh` to build the deployable release zip. This script:
+2. Run `bash bin/package.sh` (or `composer build-plugin-zip`) to build the deployable release zip. This script:
    - Validates version consistency across all files
    - Builds JS/Sass assets
-   - Creates a release zip at `release/oauth-login-X.Y.Z.zip`
+   - Creates release zips at `dist/oauth-login-X.Y.Z.zip` and `dist/oauth-login.zip`
 
 ## Architecture
 
@@ -86,4 +86,4 @@ Run `composer qa` and `composer build-plugin-zip` after any version bump. The bu
 - **Hard Boundary Constraint:** `login-with-google` is maintained in this standalone repository and must NEVER be merged into or moved into the `expedition-management-system` monorepo.
 - **Local Dev Stack Integration:** In local development, the EMS workstation bootstrap script (`../expedition-management-system/bin/setup-workstation.sh`) syncs this directory to `wordpress-env/wp-content/plugins/oauth-login/`. Never edit files directly in `wordpress-env/wp-content/plugins/oauth-login/`; make all edits in this repository and re-sync.
 - **Safe Testing Mandate:** Always run `composer qa` before pushing or finalizing changes. Tests run in complete isolation with WP_Mock and do not require a live database. Never run destructive SQL or database wipe commands.
-- **Standalone Packaging:** Use `bash bin/build-plugin-zip.sh` to produce deployable standalone plugin zips (`release/oauth-login-X.Y.Z.zip`).
+- **Standalone Packaging:** Use `bash bin/package.sh` to produce deployable standalone plugin zips (`dist/oauth-login-X.Y.Z.zip` and `dist/oauth-login.zip`).

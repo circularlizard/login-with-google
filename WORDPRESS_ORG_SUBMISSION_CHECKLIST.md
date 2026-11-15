@@ -114,7 +114,7 @@ npm run production
 composer run build-plugin-zip
 ```
 
-This creates: `release/oauth-login-2.1.0.zip`
+This creates: `dist/oauth-login-2.3.4.zip` (and `dist/oauth-login.zip`)
 
 ### Step 2: WordPress.org Account Setup
 - [ ] Create WordPress.org account (if not exists)
@@ -123,7 +123,7 @@ This creates: `release/oauth-login-2.1.0.zip`
 
 ### Step 3: Plugin Submission
 1. Visit: https://wordpress.org/plugins/developers/add/
-2. Upload: `release/oauth-login-2.1.0.zip`
+2. Upload: `dist/oauth-login-2.3.4.zip`
 3. Fill out submission form:
    - Plugin name: OAuth Login
    - Plugin slug: oauth-login

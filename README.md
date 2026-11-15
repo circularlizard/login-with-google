@@ -94,7 +94,7 @@ npm run watch
 The plugin uses semantic versioning (MAJOR.MINOR.PATCH) with automated version synchronization:
 - **Primary Source:** Version is defined in `oauth-login.php` header (`Version: X.Y.Z`).
 - **Dependent Files:** `readme.txt`, `webpack.mix.js`, and `src/Modules/Assets.php` are auto-synced.
-- **Release Packaging:** Run `composer run build-plugin-zip` to validate version numbers, install production-only autoloader (`--no-dev`), and generate `oauth-login-X.Y.Z.zip` ready for deployment to any WordPress installation.
+- **Release Packaging:** Run `composer run build-plugin-zip` (or `bash bin/package.sh`) to validate version numbers, install production-only autoloader (`--no-dev`), and generate `dist/oauth-login-X.Y.Z.zip` and `dist/oauth-login.zip` ready for deployment to any WordPress installation.
 
 ---
 
@@ -115,9 +115,7 @@ The plugin uses semantic versioning (MAJOR.MINOR.PATCH) with automated version s
 - **Primary source:** Version is defined in `oauth-login.php` header (`Version: X.Y.Z`)
 - **Dependent files:** `readme.txt`, `webpack.mix.js`, and `src/Modules/Assets.php` are auto-synced
 - **Build process:** `npm run production` outputs versioned CSS (`style-X.Y.Z.css`)
-- **Release:** `composer run build-plugin-zip` validates versions and creates `oauth-login-X.Y.Z.zip`
-
-See `.windsurf/rules/versioning.md` for detailed version management rules.
+- **Release:** `composer run build-plugin-zip` validates versions and creates `dist/oauth-login-X.Y.Z.zip` and `dist/oauth-login.zip`
 
 ## Browser support
 [These browsers are supported](https://developers.google.com/identity/gsi/web/guides/supported-browsers). Note, for example, that One Tap Login is not supported on Edge in iOS.

@@ -1,7 +1,7 @@
 {
 	"name": "circularlizard/oauth-login",
 	"description": "WordPress plugin to let users login via any OAuth 2.0 provider.",
-	"license": "GPL 2.0",
+	"license": "GPL-2.0-or-later",
 	"authors": [
 		{
 			"name": "Circularlizard",

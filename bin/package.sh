@@ -20,7 +20,7 @@ echo ""
 PLUGIN_SLUG="oauth-login"
 
 # Extract version from readme.txt
-VERSION=$(grep -m1 "Stable tag:" readme.txt | awk '{print $NF}')
+VERSION=$(grep -m1 "Stable tag:" readme.txt | grep -o "[0-9]\+\.[0-9]\+\.[0-9]\+")
 if [[ -z "$VERSION" ]]; then
     echo "Error: Unable to determine the version from readme.txt"
     exit 1
@@ -33,8 +33,9 @@ TEMP_DIR="${DIST_DIR}/${PLUGIN_SLUG}-${VERSION}-temp"
 FINAL_DIR="${DIST_DIR}/${PLUGIN_SLUG}-${VERSION}"
 ZIP_FILE="${DIST_DIR}/${PLUGIN_SLUG}-${VERSION}.zip"
 
-# Ensure the dist directory exists
+# Ensure the dist directory exists and clean any previous temp/final dirs
 mkdir -p "$DIST_DIR"
+rm -rf "$TEMP_DIR" "$FINAL_DIR"
 
 # Copy files to the temp directory, excluding unwanted files
 echo "Copying project files to temporary dist directory..."
@@ -68,6 +69,9 @@ rsync -av --exclude-from="$ROOT_DIR/.distignore" "$TEMP_DIR/" "$FINAL_DIR/"
 
 # Verify exclusions worked
 echo "Checking for excluded files in final directory..."
+if [ -d "$FINAL_DIR/.agents" ]; then
+    echo "⚠️  WARNING: .agents directory still present!"
+fi
 if [ -d "$FINAL_DIR/.windsurf" ]; then
     echo "⚠️  WARNING: .windsurf directory still present!"
 fi

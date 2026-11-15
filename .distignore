@@ -1,3 +1,5 @@
+.agents
+.devin
 .github
 .gitattributes
 .githooks
@@ -6,12 +8,18 @@
 .git
 .idea
 .distignore
+.mailmap
 .nvmrc
 .windsurf
 .DS_Store
 .phpunit.result.cache
 phpunit.xml.dist
 phpcs.xml
+skills-lock.json
+webpack.mix.js
+package.json
+mix-manifest.json
+languages/login-with-google.pot
 tests
 README.md
 wp-assets
