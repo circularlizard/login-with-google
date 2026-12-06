@@ -167,7 +167,18 @@ class OidcFirstLogin implements ModuleInterface {
 		$action = ( isset( $_GET['action'] ) ) ? sanitize_text_field( wp_unslash( $_GET['action'] ) ) : '';
 
 		if ( 'native' !== $action ) {
-			$native_url = add_query_arg( 'action', 'native', wp_login_url() );
+			$query_args = array( 'action' => 'native' );
+
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only URL parameter validated via wp_validate_redirect().
+			$raw_redirect = $_GET['redirect_to'] ?? $_REQUEST['redirect_to'] ?? '';
+			if ( is_string( $raw_redirect ) && '' !== $raw_redirect ) {
+				$redirect_to = wp_validate_redirect( wp_unslash( $raw_redirect ), '' );
+				if ( '' !== $redirect_to ) {
+					$query_args['redirect_to'] = $redirect_to;
+				}
+			}
+
+			$native_url = add_query_arg( $query_args, wp_login_url() );
 			echo '<a class="lwg-backdoor-link" href="' . esc_url( $native_url ) . '">' . esc_html__( 'Administrative Password Login', 'oauth-login' ) . '</a>';
 		}
 	}

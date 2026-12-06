@@ -20,5 +20,8 @@
 		"sass": "^1.97.2",
 		"sass-loader": "^16.0.5",
 		"webpack-dev-server": "^5.2.3"
+	},
+	"overrides": {
+		"yargs": "17.7.3"
 	}
 }
